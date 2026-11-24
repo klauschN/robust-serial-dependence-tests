@@ -1,0 +1,1614 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     54259,       1604]
+NotebookOptionsPosition[     51090,       1541]
+NotebookOutlinePosition[     51499,       1557]
+CellTagsIndexPosition[     51456,       1554]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["These are all the \[OpenCurlyDoubleQuote]denom\[CloseCurlyDoubleQuote]s \
+used below in the scale function", "Subtitle",
+ CellChangeTimes->{{4.0033360641779494`*^9, 
+  4.0033360870128613`*^9}},ExpressionUUID->"5d9234ab-26a7-4ad2-8616-\
+0b8169744b01"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"p", " ", "=", " ", "0.6"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"f", "[", 
+   RowBox[{"a_", ",", "b_"}], "]"}], ":=", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"1", "/", 
+     RowBox[{"(", 
+      RowBox[{"2", "*", "Pi", "*", 
+       RowBox[{"Sqrt", "[", 
+        RowBox[{"1", "-", 
+         RowBox[{"p", "^", "2"}]}], "]"}]}], ")"}]}], ")"}], "*", 
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"-", "1"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", "*", 
+         RowBox[{"(", 
+          RowBox[{"1", "-", 
+           RowBox[{"p", "^", "2"}]}], ")"}]}], ")"}]}], ")"}], "*", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"a", "^", "2"}], "-", 
+       RowBox[{"2", "*", "p", "*", "a", "*", "b"}], "+", 
+       RowBox[{"b", "^", "2"}]}], ")"}]}], "]"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"term1", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Abs", "[", 
+       RowBox[{"x", "-", "u"}], "]"}], "*", 
+      RowBox[{"Abs", "[", 
+       RowBox[{"y", "-", "v"}], "]"}], "*", 
+      RowBox[{"f", "[", 
+       RowBox[{"x", ",", "y"}], "]"}], "*", 
+      RowBox[{"f", "[", 
+       RowBox[{"u", ",", "v"}], "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"v", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"term2", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"1", "/", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", "Pi"}], ")"}]}], ")"}], "*", 
+      RowBox[{"Abs", "[", 
+       RowBox[{"x", "-", "u"}], "]"}], "*", 
+      RowBox[{"Exp", "[", 
+       RowBox[{
+        RowBox[{"-", 
+         RowBox[{"(", 
+          RowBox[{"x", "^", "2"}], ")"}]}], "/", "2"}], "]"}], "*", 
+      RowBox[{"Exp", "[", 
+       RowBox[{
+        RowBox[{"-", 
+         RowBox[{"(", 
+          RowBox[{"u", "^", "2"}], ")"}]}], "/", "2"}], "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", "Infinity"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", "Infinity"}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"term3", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Abs", "[", 
+       RowBox[{"x", "-", "u"}], "]"}], "*", 
+      RowBox[{"Abs", "[", 
+       RowBox[{"y", "-", "v"}], "]"}], "*", 
+      RowBox[{"f", "[", 
+       RowBox[{"x", ",", "y"}], "]"}], "*", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", "Pi"}], ")"}]}], ")"}], "*", 
+      RowBox[{"Exp", "[", 
+       RowBox[{
+        RowBox[{"-", 
+         RowBox[{"(", 
+          RowBox[{"u", "^", "2"}], ")"}]}], "/", "2"}], "]"}], "*", 
+      RowBox[{"Exp", "[", 
+       RowBox[{
+        RowBox[{"-", 
+         RowBox[{"(", 
+          RowBox[{"v", "^", "2"}], ")"}]}], "/", "2"}], "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"v", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"dcov2", " ", "=", " ", 
+  RowBox[{"term1", "+", 
+   RowBox[{"term2", "^", "2"}], "-", 
+   RowBox[{"2", "*", "term3"}]}]}]}], "Input",
+ CellChangeTimes->{{4.0033357889998116`*^9, 4.003335790709312*^9}, {
+  4.0033359302714443`*^9, 4.003335930831584*^9}},
+ CellLabel->"In[29]:=",ExpressionUUID->"30217346-7363-404b-bc4d-be541f3db773"],
+
+Cell[BoxData["0.12147408351864586`"], "Output",
+ CellChangeTimes->{4.003336028597416*^9},
+ CellLabel->"Out[34]=",ExpressionUUID->"ae2801dc-5cfc-476b-a393-d81fee187ec4"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"p", " ", "=", " ", "0.6"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"sigma", " ", "=", "1"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"f", "[", 
+   RowBox[{"a_", ",", "b_"}], "]"}], ":=", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"1", "/", 
+     RowBox[{"(", 
+      RowBox[{"2", "*", "Pi", "*", 
+       RowBox[{"Sqrt", "[", 
+        RowBox[{"1", "-", 
+         RowBox[{"p", "^", "2"}]}], "]"}]}], ")"}]}], ")"}], "*", 
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"-", "1"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", "*", 
+         RowBox[{"(", 
+          RowBox[{"1", "-", 
+           RowBox[{"p", "^", "2"}]}], ")"}]}], ")"}]}], ")"}], "*", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"a", "^", "2"}], "-", 
+       RowBox[{"2", "*", "p", "*", "a", "*", "b"}], "+", 
+       RowBox[{"b", "^", "2"}]}], ")"}]}], "]"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"k", "[", 
+   RowBox[{"c_", ",", "d_"}], "]"}], ":=", 
+  RowBox[{"Exp", "[", 
+   RowBox[{
+    RowBox[{"-", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"c", "-", "d"}], ")"}], "^", "2"}], ")"}]}], "/", 
+    RowBox[{"(", 
+     RowBox[{"2", "*", 
+      RowBox[{"sigma", "^", "2"}]}], ")"}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"hterm1", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"k", "[", 
+       RowBox[{"x", ",", "u"}], "]"}], "*", 
+      RowBox[{"k", "[", 
+       RowBox[{"y", ",", "v"}], "]"}], "*", 
+      RowBox[{"f", "[", 
+       RowBox[{"x", ",", "y"}], "]"}], "*", 
+      RowBox[{"f", "[", 
+       RowBox[{"u", ",", "v"}], "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"v", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"hterm2", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"1", "/", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", "Pi"}], ")"}]}], ")"}], "*", 
+      RowBox[{"k", "[", 
+       RowBox[{"x", ",", "u"}], "]"}], "*", 
+      RowBox[{"Exp", "[", 
+       RowBox[{
+        RowBox[{"-", 
+         RowBox[{"(", 
+          RowBox[{"x", "^", "2"}], ")"}]}], "/", "2"}], "]"}], "*", 
+      RowBox[{"Exp", "[", 
+       RowBox[{
+        RowBox[{"-", 
+         RowBox[{"(", 
+          RowBox[{"u", "^", "2"}], ")"}]}], "/", "2"}], "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", "Infinity"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", "Infinity"}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"hterm3", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"k", "[", 
+       RowBox[{"x", ",", "u"}], "]"}], "*", 
+      RowBox[{"k", "[", 
+       RowBox[{"y", ",", "v"}], "]"}], "*", 
+      RowBox[{"f", "[", 
+       RowBox[{"x", ",", "y"}], "]"}], "*", 
+      RowBox[{"(", 
+       RowBox[{"1", "/", 
+        RowBox[{"(", 
+         RowBox[{"2", "*", "Pi"}], ")"}]}], ")"}], "*", 
+      RowBox[{"Exp", "[", 
+       RowBox[{
+        RowBox[{"-", 
+         RowBox[{"(", 
+          RowBox[{"u", "^", "2"}], ")"}]}], "/", "2"}], "]"}], "*", 
+      RowBox[{"Exp", "[", 
+       RowBox[{
+        RowBox[{"-", 
+         RowBox[{"(", 
+          RowBox[{"v", "^", "2"}], ")"}]}], "/", "2"}], "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"v", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"hsic", " ", "=", " ", 
+  RowBox[{"hterm1", "+", 
+   RowBox[{"hterm2", "^", "2"}], "-", 
+   RowBox[{"2", "*", "hterm3"}]}]}]}], "Input",
+ CellChangeTimes->{{4.0033358060264797`*^9, 4.0033358070866747`*^9}, {
+  4.003335991481538*^9, 4.003335992482252*^9}},
+ CellLabel->"In[35]:=",ExpressionUUID->"1dee2836-0f18-475a-9c61-7b102862d6c1"],
+
+Cell[BoxData["0.016615966512882552`"], "Output",
+ CellChangeTimes->{4.003335884790825*^9, 4.0033360819114866`*^9},
+ CellLabel->"Out[42]=",ExpressionUUID->"5930ddd0-2785-4a83-9343-dc1cddbf8315"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"q", "=", 
+    RowBox[{"Sqrt", "[", 
+     RowBox[{"Quantile", "[", 
+      RowBox[{
+       RowBox[{"ChiSquareDistribution", "[", "1", "]"}], ",", "0.9975"}], 
+      "]"}], "]"}]}], ";"}], " ", 
+  RowBox[{"(*", "3.023341", "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fbowlvar1", "[", "a_", "]"}], ":=", 
+  RowBox[{"10", "*", 
+   RowBox[{
+    RowBox[{"Tanh", "[", 
+     RowBox[{
+      RowBox[{"Abs", "[", "a", "]"}], "/", "q"}], "]"}], "^", "2"}], "*", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"1", "-", 
+      RowBox[{"Tanh", "[", 
+       RowBox[{
+        RowBox[{"Abs", "[", "a", "]"}], "/", "q"}], "]"}]}], ")"}], "^", 
+    "2"}], "*", "a"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fbowlvar2", "[", "a_", "]"}], ":=", 
+  RowBox[{"10", "*", 
+   RowBox[{
+    RowBox[{"Tanh", "[", 
+     RowBox[{
+      RowBox[{"Abs", "[", "a", "]"}], "/", "q"}], "]"}], "^", "6"}], "*", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"1", "-", 
+      RowBox[{"Tanh", "[", 
+       RowBox[{
+        RowBox[{"Abs", "[", "a", "]"}], "/", "q"}], "]"}]}], ")"}], "^", 
+    "2"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"f1", "[", "a_", "]"}], ":=", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"1", "/", 
+     RowBox[{"Sqrt", "[", 
+      RowBox[{"2", "*", "Pi"}], "]"}]}], ")"}], "*", 
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"-", 
+      RowBox[{"(", 
+       RowBox[{"a", "^", "2"}], ")"}]}], "/", "2"}], 
+    "]"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"p", " ", "=", " ", "0.6"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"f2", "[", 
+   RowBox[{"a_", ",", "b_"}], "]"}], ":=", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"1", "/", 
+     RowBox[{"(", 
+      RowBox[{"2", "*", "Pi", "*", 
+       RowBox[{"Sqrt", "[", 
+        RowBox[{"1", "-", 
+         RowBox[{"p", "^", "2"}]}], "]"}]}], ")"}]}], ")"}], "*", 
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"-", "1"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", "*", 
+         RowBox[{"(", 
+          RowBox[{"1", "-", 
+           RowBox[{"p", "^", "2"}]}], ")"}]}], ")"}]}], ")"}], "*", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"a", "^", "2"}], "-", 
+       RowBox[{"2", "*", "p", "*", "a", "*", "b"}], "+", 
+       RowBox[{"b", "^", "2"}]}], ")"}]}], "]"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"bterm1", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar1", "[", "x", "]"}], "-", 
+           RowBox[{"fbowlvar1", "[", "u", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar2", "[", "x", "]"}], "-", 
+           RowBox[{"fbowlvar2", "[", "u", "]"}]}], ")"}], "^", "2"}]}], "]"}],
+       "*", 
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar1", "[", "y", "]"}], "-", 
+           RowBox[{"fbowlvar1", "[", "v", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar2", "[", "y", "]"}], "-", 
+           RowBox[{"fbowlvar2", "[", "v", "]"}]}], ")"}], "^", "2"}]}], "]"}],
+       "*", 
+      RowBox[{"f2", "[", 
+       RowBox[{"x", ",", "y"}], "]"}], "*", 
+      RowBox[{"f2", "[", 
+       RowBox[{"u", ",", "v"}], "]"}]}], "\[IndentingNewLine]", ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"v", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"bterm2", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar1", "[", "x", "]"}], "-", 
+           RowBox[{"fbowlvar1", "[", "u", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar2", "[", "x", "]"}], "-", 
+           RowBox[{"fbowlvar2", "[", "u", "]"}]}], ")"}], "^", "2"}]}], "]"}],
+       "*", 
+      RowBox[{"f1", "[", "x", "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}]}], "\[IndentingNewLine]", ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"bterm3", "=", " ", 
+   RowBox[{"NIntegrate", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar1", "[", "x", "]"}], "-", 
+           RowBox[{"fbowlvar1", "[", "u", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar2", "[", "x", "]"}], "-", 
+           RowBox[{"fbowlvar2", "[", "u", "]"}]}], ")"}], "^", "2"}]}], "]"}],
+       "*", 
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar1", "[", "y", "]"}], "-", 
+           RowBox[{"fbowlvar1", "[", "v", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar2", "[", "y", "]"}], "-", 
+           RowBox[{"fbowlvar2", "[", "v", "]"}]}], ")"}], "^", "2"}]}], "]"}],
+       "*", 
+      RowBox[{"f2", "[", 
+       RowBox[{"x", ",", "y"}], "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}], "*", 
+      RowBox[{"f1", "[", "v", "]"}]}], "\[IndentingNewLine]", ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"v", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"bdcov2", "=", 
+   RowBox[{"bterm1", "+", 
+    RowBox[{"bterm2", "^", "2"}], "-", 
+    RowBox[{"2", "*", "bterm3"}]}]}], " "}], "\[IndentingNewLine]"}], "Input",
+ CellChangeTimes->{{4.003335851168461*^9, 4.003335854065175*^9}, {
+  4.003335903705862*^9, 4.003335909825528*^9}, {4.0033359764890623`*^9, 
+  4.003335980969644*^9}},
+ CellLabel->"In[43]:=",ExpressionUUID->"a9ef0579-a6c9-4a58-b4d8-2356c5032e4a"],
+
+Cell[BoxData["0.025444211942484585`"], "Output",
+ CellChangeTimes->{4.0033361131492467`*^9},
+ CellLabel->"Out[52]=",ExpressionUUID->"cd52c3e3-b810-4d15-9de1-76f1292250e3"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"c1", "=", "4"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"c2", "=", "4"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fbiloopvar1", "[", "a_", "]"}], ":=", 
+  RowBox[{"c2", "*", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Sign", "[", "a", "]"}], "*", 
+      RowBox[{"Cos", "[", 
+       RowBox[{"2", "*", "Pi", "*", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"Tanh", "[", 
+           RowBox[{"a", "/", "c1"}], "]"}], "+", 
+          RowBox[{"0.5", "*", 
+           RowBox[{"Sign", "[", "a", "]"}]}]}], ")"}]}], "]"}]}], "+", 
+     RowBox[{"1", "*", 
+      RowBox[{"Sign", "[", "a", "]"}]}]}], ")"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"fbiloopvar2", "[", "a_", "]"}], ":=", 
+   RowBox[{"Sin", "[", 
+    RowBox[{"2", "*", "Pi", "*", 
+     RowBox[{"Tanh", "[", 
+      RowBox[{"a", "/", "c1"}], "]"}]}], "]"}]}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"f1", "[", "a_", "]"}], ":=", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"1", "/", 
+     RowBox[{"Sqrt", "[", 
+      RowBox[{"2", "*", "Pi"}], "]"}]}], ")"}], "*", 
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"-", 
+      RowBox[{"(", 
+       RowBox[{"a", "^", "2"}], ")"}]}], "/", "2"}], 
+    "]"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"p", " ", "=", " ", "0.6"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"f2", "[", 
+   RowBox[{"a_", ",", "b_"}], "]"}], ":=", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"1", "/", 
+     RowBox[{"(", 
+      RowBox[{"2", "*", "Pi", "*", 
+       RowBox[{"Sqrt", "[", 
+        RowBox[{"1", "-", 
+         RowBox[{"p", "^", "2"}]}], "]"}]}], ")"}]}], ")"}], "*", 
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"-", "1"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", "*", 
+         RowBox[{"(", 
+          RowBox[{"1", "-", 
+           RowBox[{"p", "^", "2"}]}], ")"}]}], ")"}]}], ")"}], "*", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"a", "^", "2"}], "-", 
+       RowBox[{"2", "*", "p", "*", "a", "*", "b"}], "+", 
+       RowBox[{"b", "^", "2"}]}], ")"}]}], "]"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"biterm1", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar1", "[", "x", "]"}], "-", 
+           RowBox[{"fbiloopvar1", "[", "u", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar2", "[", "x", "]"}], "-", 
+           RowBox[{"fbiloopvar2", "[", "u", "]"}]}], ")"}], "^", "2"}]}], 
+       "]"}], "*", 
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar1", "[", "y", "]"}], "-", 
+           RowBox[{"fbiloopvar1", "[", "v", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar2", "[", "y", "]"}], "-", 
+           RowBox[{"fbiloopvar2", "[", "v", "]"}]}], ")"}], "^", "2"}]}], 
+       "]"}], "*", 
+      RowBox[{"f2", "[", 
+       RowBox[{"x", ",", "y"}], "]"}], "*", 
+      RowBox[{"f2", "[", 
+       RowBox[{"u", ",", "v"}], "]"}]}], "\[IndentingNewLine]", ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"v", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"biterm2", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar1", "[", "x", "]"}], "-", 
+           RowBox[{"fbiloopvar1", "[", "u", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar2", "[", "x", "]"}], "-", 
+           RowBox[{"fbiloopvar2", "[", "u", "]"}]}], ")"}], "^", "2"}]}], 
+       "]"}], "*", 
+      RowBox[{"f1", "[", "x", "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}]}], "\[IndentingNewLine]", ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"biterm3", "=", " ", 
+   RowBox[{"NIntegrate", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar1", "[", "x", "]"}], "-", 
+           RowBox[{"fbiloopvar1", "[", "u", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar2", "[", "x", "]"}], "-", 
+           RowBox[{"fbiloopvar2", "[", "u", "]"}]}], ")"}], "^", "2"}]}], 
+       "]"}], "*", 
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar1", "[", "y", "]"}], "-", 
+           RowBox[{"fbiloopvar1", "[", "v", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar2", "[", "y", "]"}], "-", 
+           RowBox[{"fbiloopvar2", "[", "v", "]"}]}], ")"}], "^", "2"}]}], 
+       "]"}], "*", 
+      RowBox[{"f2", "[", 
+       RowBox[{"x", ",", "y"}], "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}], "*", 
+      RowBox[{"f1", "[", "v", "]"}]}], "\[IndentingNewLine]", ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"y", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"v", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"bidcov2", "=", 
+  RowBox[{"biterm1", "+", 
+   RowBox[{"biterm2", "^", "2"}], "-", 
+   RowBox[{"2", "*", "biterm3", " "}]}]}]}], "Input",
+ CellChangeTimes->{{4.0033358735053544`*^9, 4.0033358769930773`*^9}, {
+  4.003335914121535*^9, 4.003335914564639*^9}, {4.003336006246209*^9, 
+  4.0033360079006243`*^9}},
+ CellLabel->"In[53]:=",ExpressionUUID->"683147ec-321a-4c3b-85d4-f981afa456aa"],
+
+Cell[BoxData["1.6325164889071928`"], "Output",
+ CellChangeTimes->{4.0033361441875105`*^9},
+ CellLabel->"Out[63]=",ExpressionUUID->"1e97c47d-0729-4a94-ab74-f36521dcaec7"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Below how it is rescaled with consistency:", "Subtitle",
+ CellChangeTimes->{{4.003336031695217*^9, 
+  4.003336046375305*^9}},ExpressionUUID->"b210bde3-e647-463f-b2a3-\
+e374b787bf2b"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"scale", "[", 
+    RowBox[{"data_", ",", "denom_"}], "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"d", "=", "data"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"d", "[", 
+        RowBox[{"[", 
+         RowBox[{"All", ",", "2"}], "]"}], "]"}], "*=", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"term1", "+", 
+          RowBox[{"term2", "^", "2"}], "-", 
+          RowBox[{"2", "*", "term3"}]}], ")"}], "/", "denom"}]}], ";", 
+      "\[IndentingNewLine]", "d"}]}], "]"}]}], ";"}]], "Input",ExpressionUUID->\
+"8b685d72-ac63-4094-a40e-85d6e7151add"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{4.003336141404563*^9, 
+  4.003336143491054*^9}},ExpressionUUID->"e3950c30-e73d-4c4a-9105-\
+ff96e6c0287d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Now for dCor ", "Title",
+ CellChangeTimes->{{4.003336183815093*^9, 
+  4.0033361874899387`*^9}},ExpressionUUID->"daee61e7-b258-469d-9ad3-\
+7cb3d9558496"],
+
+Cell["Extra factors needed:", "Subtitle",
+ CellChangeTimes->{{4.003336311325535*^9, 
+  4.0033363208793354`*^9}},ExpressionUUID->"ce5a5368-d212-474c-8244-\
+928ac72d79c8"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"p", " ", "=", " ", "0.6"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"f2", "[", 
+   RowBox[{"a_", ",", "b_"}], "]"}], ":=", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"1", "/", 
+     RowBox[{"(", 
+      RowBox[{"2", "*", "Pi", "*", 
+       RowBox[{"Sqrt", "[", 
+        RowBox[{"1", "-", 
+         RowBox[{"p", "^", "2"}]}], "]"}]}], ")"}]}], ")"}], "*", 
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"-", "1"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", "*", 
+         RowBox[{"(", 
+          RowBox[{"1", "-", 
+           RowBox[{"p", "^", "2"}]}], ")"}]}], ")"}]}], ")"}], "*", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"a", "^", "2"}], "-", 
+       RowBox[{"2", "*", "p", "*", "a", "*", "b"}], "+", 
+       RowBox[{"b", "^", "2"}]}], ")"}]}], "]"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"f1", "[", "a_", "]"}], ":=", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"1", "/", 
+     RowBox[{"Sqrt", "[", 
+      RowBox[{"2", "*", "Pi"}], "]"}]}], ")"}], "*", 
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"-", 
+      RowBox[{"(", 
+       RowBox[{"a", "^", "2"}], ")"}]}], "/", "2"}], 
+    "]"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"termdvar1", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"Abs", "[", 
+        RowBox[{"x", "-", "u"}], "]"}], "^", "2"}], "*", 
+      RowBox[{"f1", "[", "x", "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"termdvar2", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Abs", "[", 
+       RowBox[{"x", "-", "u"}], "]"}], "*", 
+      RowBox[{"f1", "[", "x", "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", "Infinity"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", "Infinity"}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"termdvar3", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Abs", "[", 
+       RowBox[{"x", "-", "u"}], "]"}], "*", 
+      RowBox[{"Abs", "[", 
+       RowBox[{"x", "-", "v"}], "]"}], "*", 
+      RowBox[{"f1", "[", "x", "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}], "*", 
+      RowBox[{"f1", "[", "v", "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"v", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"dvar2", "=", 
+  RowBox[{"termdvar1", "+", 
+   RowBox[{"termdvar2", "^", "2"}], "-", 
+   RowBox[{"2", "*", "termdvar3"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"dcor2", "=", 
+  RowBox[{"dcov2", "/", "dvar2"}]}]}], "Input",
+ CellChangeTimes->{{4.003336211015997*^9, 4.00333621173864*^9}},
+ CellLabel->"In[64]:=",ExpressionUUID->"05dce0ba-376e-4134-b399-c0325e9ceeef"],
+
+Cell[BoxData["0.40125714224223996`"], "Output",
+ CellChangeTimes->{4.003336216250498*^9},
+ CellLabel->"Out[70]=",ExpressionUUID->"0b3fb625-bbc8-4722-b17a-fb8b397e798a"],
+
+Cell[BoxData["0.30273376030104815`"], "Output",
+ CellChangeTimes->{4.0033362162536573`*^9},
+ CellLabel->"Out[71]=",ExpressionUUID->"aed1f9c5-0271-4e4f-9118-892ee15cb94d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"f1", "[", "a_", "]"}], ":=", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"1", "/", 
+     RowBox[{"Sqrt", "[", 
+      RowBox[{"2", "*", "Pi"}], "]"}]}], ")"}], "*", 
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"-", 
+      RowBox[{"(", 
+       RowBox[{"a", "^", "2"}], ")"}]}], "/", "2"}], 
+    "]"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"p", " ", "=", " ", "0.6"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"f2", "[", 
+   RowBox[{"a_", ",", "b_"}], "]"}], ":=", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"1", "/", 
+     RowBox[{"(", 
+      RowBox[{"2", "*", "Pi", "*", 
+       RowBox[{"Sqrt", "[", 
+        RowBox[{"1", "-", 
+         RowBox[{"p", "^", "2"}]}], "]"}]}], ")"}]}], ")"}], "*", 
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"-", "1"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", "*", 
+         RowBox[{"(", 
+          RowBox[{"1", "-", 
+           RowBox[{"p", "^", "2"}]}], ")"}]}], ")"}]}], ")"}], "*", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"a", "^", "2"}], "-", 
+       RowBox[{"2", "*", "p", "*", "a", "*", "b"}], "+", 
+       RowBox[{"b", "^", "2"}]}], ")"}]}], "]"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fbowlvar1", "[", "a_", "]"}], ":=", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"10", "*", 
+     RowBox[{
+      RowBox[{"Tanh", "[", 
+       RowBox[{
+        RowBox[{"Abs", "[", "a", "]"}], "/", "q"}], "]"}], "^", "2"}], "*", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"1", "-", 
+        RowBox[{"Tanh", "[", 
+         RowBox[{
+          RowBox[{"Abs", "[", "a", "]"}], "/", "q"}], "]"}]}], ")"}], "^", 
+      "2"}]}], ")"}], "*", "a"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fbowlvar2", "[", "a_", "]"}], ":=", 
+  RowBox[{"10", "*", 
+   RowBox[{
+    RowBox[{"Tanh", "[", 
+     RowBox[{
+      RowBox[{"Abs", "[", "a", "]"}], "/", "q"}], "]"}], "^", "6"}], "*", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"1", "-", 
+      RowBox[{"Tanh", "[", 
+       RowBox[{
+        RowBox[{"Abs", "[", "a", "]"}], "/", "q"}], "]"}]}], ")"}], "^", 
+    "2"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"btermdvar1", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar1", "[", "x", "]"}], "-", 
+           RowBox[{"fbowlvar1", "[", "u", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar2", "[", "x", "]"}], "-", 
+           RowBox[{"fbowlvar2", "[", "u", "]"}]}], ")"}], "^", "2"}]}], ")"}],
+       "*", 
+      RowBox[{"f1", "[", "x", "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}]}], "\[IndentingNewLine]", ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"btermdvar2", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar1", "[", "x", "]"}], "-", 
+           RowBox[{"fbowlvar1", "[", "u", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar2", "[", "x", "]"}], "-", 
+           RowBox[{"fbowlvar2", "[", "u", "]"}]}], ")"}], "^", "2"}]}], "]"}],
+       "*", 
+      RowBox[{"f1", "[", "x", "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}]}], "\[IndentingNewLine]", ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"btermdvar3", "=", " ", 
+   RowBox[{"NIntegrate", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar1", "[", "x", "]"}], "-", 
+           RowBox[{"fbowlvar1", "[", "u", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar2", "[", "x", "]"}], "-", 
+           RowBox[{"fbowlvar2", "[", "u", "]"}]}], ")"}], "^", "2"}]}], "]"}],
+       "*", 
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar1", "[", "x", "]"}], "-", 
+           RowBox[{"fbowlvar1", "[", "v", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbowlvar2", "[", "x", "]"}], "-", 
+           RowBox[{"fbowlvar2", "[", "v", "]"}]}], ")"}], "^", "2"}]}], "]"}],
+       "*", 
+      RowBox[{"f1", "[", "x", "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}], "*", 
+      RowBox[{"f1", "[", "v", "]"}]}], "\[IndentingNewLine]", ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"v", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"bdvar2", " ", "=", " ", 
+  RowBox[{"btermdvar1", "+", 
+   RowBox[{"btermdvar2", "^", "2"}], "-", 
+   RowBox[{"2", "*", "btermdvar3", " "}]}]}]}], "Input",
+ CellLabel->"In[72]:=",ExpressionUUID->"16b3114b-bc7b-4e70-a0d2-ed5099f6e3a7"],
+
+Cell[BoxData["0.09395076736184071`"], "Output",
+ CellChangeTimes->{4.0033362808497086`*^9},
+ CellLabel->"Out[80]=",ExpressionUUID->"85668a97-71e8-4a6d-9e35-a66769f7334f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"c1", "=", "4"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"c2", "=", "4"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fbiloopvar1", "[", "a_", "]"}], ":=", 
+  RowBox[{"c2", "*", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Sign", "[", "a", "]"}], "*", 
+      RowBox[{"Cos", "[", 
+       RowBox[{"2", "*", "Pi", "*", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"Tanh", "[", 
+           RowBox[{"a", "/", "c1"}], "]"}], "+", 
+          RowBox[{"0.5", "*", 
+           RowBox[{"Sign", "[", "a", "]"}]}]}], ")"}]}], "]"}]}], "+", 
+     RowBox[{"1", "*", 
+      RowBox[{"Sign", "[", "a", "]"}]}]}], ")"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fbiloopvar2", "[", "a_", "]"}], ":=", 
+  RowBox[{"Sin", "[", 
+   RowBox[{"2", "*", "Pi", "*", 
+    RowBox[{"Tanh", "[", 
+     RowBox[{"a", "/", "c1"}], "]"}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"bitermdvar1", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar1", "[", "x", "]"}], "-", 
+           RowBox[{"fbiloopvar1", "[", "u", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar2", "[", "x", "]"}], "-", 
+           RowBox[{"fbiloopvar2", "[", "u", "]"}]}], ")"}], "^", "2"}]}], 
+       ")"}], "*", 
+      RowBox[{"f1", "[", "x", "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}]}], "\[IndentingNewLine]", ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"bitermdvar2", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar1", "[", "x", "]"}], "-", 
+           RowBox[{"fbiloopvar1", "[", "u", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar2", "[", "x", "]"}], "-", 
+           RowBox[{"fbiloopvar2", "[", "u", "]"}]}], ")"}], "^", "2"}]}], 
+       "]"}], "*", 
+      RowBox[{"f1", "[", "x", "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}]}], "\[IndentingNewLine]", ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"bitermdvar3", "=", " ", 
+   RowBox[{"NIntegrate", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar1", "[", "x", "]"}], "-", 
+           RowBox[{"fbiloopvar1", "[", "u", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar2", "[", "x", "]"}], "-", 
+           RowBox[{"fbiloopvar2", "[", "u", "]"}]}], ")"}], "^", "2"}]}], 
+       "]"}], "*", 
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar1", "[", "x", "]"}], "-", 
+           RowBox[{"fbiloopvar1", "[", "v", "]"}]}], ")"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"fbiloopvar2", "[", "x", "]"}], "-", 
+           RowBox[{"fbiloopvar2", "[", "v", "]"}]}], ")"}], "^", "2"}]}], 
+       "]"}], "*", 
+      RowBox[{"f1", "[", "x", "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}], "*", 
+      RowBox[{"f1", "[", "v", "]"}]}], "\[IndentingNewLine]", ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"v", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"bidvar2", " ", "=", " ", 
+  RowBox[{"bitermdvar1", "+", 
+   RowBox[{"bitermdvar2", "^", "2"}], "-", 
+   RowBox[{"2", "*", "bitermdvar3", " "}]}]}]}], "Input",
+ CellLabel->"In[81]:=",ExpressionUUID->"b12d556b-9db8-4a18-82ce-d175a1acad81"],
+
+Cell[BoxData["5.658222565613691`"], "Output",
+ CellChangeTimes->{4.003336295734803*^9},
+ CellLabel->"Out[88]=",ExpressionUUID->"f0251f6d-04cf-4e27-a5d7-37223746901d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"p", " ", "=", " ", "0.6"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"f2", "[", 
+   RowBox[{"a_", ",", "b_"}], "]"}], ":=", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"1", "/", 
+     RowBox[{"(", 
+      RowBox[{"2", "*", "Pi", "*", 
+       RowBox[{"Sqrt", "[", 
+        RowBox[{"1", "-", 
+         RowBox[{"p", "^", "2"}]}], "]"}]}], ")"}]}], ")"}], "*", 
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"-", "1"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"2", "*", 
+         RowBox[{"(", 
+          RowBox[{"1", "-", 
+           RowBox[{"p", "^", "2"}]}], ")"}]}], ")"}]}], ")"}], "*", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"a", "^", "2"}], "-", 
+       RowBox[{"2", "*", "p", "*", "a", "*", "b"}], "+", 
+       RowBox[{"b", "^", "2"}]}], ")"}]}], "]"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"f1", "[", "a_", "]"}], ":=", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{"1", "/", 
+     RowBox[{"Sqrt", "[", 
+      RowBox[{"2", "*", "Pi"}], "]"}]}], ")"}], "*", 
+   RowBox[{"Exp", "[", 
+    RowBox[{
+     RowBox[{"-", 
+      RowBox[{"(", 
+       RowBox[{"a", "^", "2"}], ")"}]}], "/", "2"}], 
+    "]"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"termdvar1", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"k", "[", 
+        RowBox[{"x", ",", "u"}], "]"}], "^", "2"}], "*", 
+      RowBox[{"f1", "[", "x", "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"termdvar2", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"k", "[", 
+       RowBox[{"x", ",", "u"}], "]"}], "*", 
+      RowBox[{"f1", "[", "x", "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", "Infinity"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", "Infinity"}], "}"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"termdvar3", " ", "=", " ", 
+   RowBox[{"NIntegrate", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"k", "[", 
+       RowBox[{"x", ",", "u"}], "]"}], "*", 
+      RowBox[{"k", "[", 
+       RowBox[{"x", ",", "v"}], "]"}], "*", 
+      RowBox[{"f1", "[", "x", "]"}], "*", 
+      RowBox[{"f1", "[", "u", "]"}], "*", 
+      RowBox[{"f1", "[", "v", "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"u", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"v", ",", 
+       RowBox[{"-", "Infinity"}], ",", 
+       RowBox[{"+", "Infinity"}]}], "}"}], ",", 
+     RowBox[{"MaxRecursion", "\[Rule]", "20"}], ",", 
+     RowBox[{"Method", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"GlobalAdaptive", ",", 
+        RowBox[{"MaxErrorIncreases", "\[Rule]", "10000"}]}], "}"}]}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"hsicxx", "=", 
+  RowBox[{"termdvar1", "+", 
+   RowBox[{"termdvar2", "^", "2"}], "-", 
+   RowBox[{"2", "*", "termdvar3"}]}]}]}], "Input",
+ CellChangeTimes->{4.0033363944199567`*^9},
+ CellLabel->"In[96]:=",ExpressionUUID->"e3a0389b-b363-48f3-92f5-19115bd12a49"],
+
+Cell[BoxData["0.07344005369581763`"], "Output",
+ CellChangeTimes->{4.0033363959428396`*^9},
+ CellLabel->
+  "Out[102]=",ExpressionUUID->"7e51cf62-4de4-4cdb-9f31-4403a29ee0dd"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Other scale function", "Subtitle",
+ CellChangeTimes->{{4.0033363329697604`*^9, 
+  4.0033363387266808`*^9}},ExpressionUUID->"5a7d2b88-a021-4ce4-911e-\
+9691c11a1f3e"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"scale", "[", 
+    RowBox[{"data_", ",", "denom1_", ",", "denom2_"}], "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"d", "=", "data"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"d", "[", 
+        RowBox[{"[", 
+         RowBox[{"All", ",", "2"}], "]"}], "]"}], "*=", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "/", "denom1"}], ")"}], "*", 
+        RowBox[{
+         RowBox[{"Sqrt", "[", "dcor2", "]"}], "/", "denom2"}]}]}], ";", 
+      "\[IndentingNewLine]", "d"}]}], "]"}]}], ";"}]], "Input",ExpressionUUID->\
+"e2be42a8-d9a3-49f0-96d1-c8947fa15e47"]
+}, Open  ]],
+
+Cell["\<\
+For more details, see other Mathematica file with plots for clarity\
+\>", "Subtitle",
+ CellChangeTimes->{{4.0033364156115665`*^9, 
+  4.0033364403084583`*^9}},ExpressionUUID->"16caa5d6-cecb-4eeb-857a-\
+c0af92b4b142"]
+}, Open  ]]
+},
+WindowSize->{718.5, 735.},
+WindowMargins->{{Automatic, -1445.25}, {Automatic, 0}},
+FrontEndVersion->"13.2 for Microsoft Windows (64-bit) (January 30, 2023)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"f89f5e43-6e55-481d-a4b5-1ff5edc6235b"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 256, 4, 53, "Subtitle",ExpressionUUID->"5d9234ab-26a7-4ad2-8616-0b8169744b01"],
+Cell[CellGroupData[{
+Cell[861, 30, 4837, 145, 257, "Input",ExpressionUUID->"30217346-7363-404b-bc4d-be541f3db773"],
+Cell[5701, 177, 168, 2, 32, "Output",ExpressionUUID->"ae2801dc-5cfc-476b-a393-d81fee187ec4"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5906, 184, 5280, 160, 295, "Input",ExpressionUUID->"1dee2836-0f18-475a-9c61-7b102862d6c1"],
+Cell[11189, 346, 193, 2, 32, "Output",ExpressionUUID->"5930ddd0-2785-4a83-9343-dc1cddbf8315"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11419, 353, 7953, 235, 542, "Input",ExpressionUUID->"a9ef0579-a6c9-4a58-b4d8-2356c5032e4a"],
+Cell[19375, 590, 171, 2, 32, "Output",ExpressionUUID->"cd52c3e3-b810-4d15-9de1-76f1292250e3"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[19583, 597, 7796, 226, 581, "Input",ExpressionUUID->"683147ec-321a-4c3b-85d4-f981afa456aa"],
+Cell[27382, 825, 169, 2, 32, "Output",ExpressionUUID->"1e97c47d-0729-4a94-ab74-f36521dcaec7"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[27600, 833, 188, 3, 53, "Subtitle",ExpressionUUID->"b210bde3-e647-463f-b2a3-e374b787bf2b"],
+Cell[27791, 838, 660, 20, 67, "Input",ExpressionUUID->"8b685d72-ac63-4094-a40e-85d6e7151add"],
+Cell[28454, 860, 152, 3, 28, "Input",ExpressionUUID->"e3950c30-e73d-4c4a-9105-ff96e6c0287d"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[28643, 868, 158, 3, 98, "Title",ExpressionUUID->"daee61e7-b258-469d-9ad3-7cb3d9558496"],
+Cell[28804, 873, 169, 3, 53, "Subtitle",ExpressionUUID->"ce5a5368-d212-474c-8244-928ac72d79c8"],
+Cell[CellGroupData[{
+Cell[28998, 880, 4006, 119, 276, "Input",ExpressionUUID->"05dce0ba-376e-4134-b399-c0325e9ceeef"],
+Cell[33007, 1001, 168, 2, 32, "Output",ExpressionUUID->"0b3fb625-bbc8-4722-b17a-fb8b397e798a"],
+Cell[33178, 1005, 170, 2, 32, "Output",ExpressionUUID->"aed1f9c5-0271-4e4f-9118-892ee15cb94d"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[33385, 1012, 6625, 196, 428, "Input",ExpressionUUID->"16b3114b-bc7b-4e70-a0d2-ed5099f6e3a7"],
+Cell[40013, 1210, 170, 2, 32, "Output",ExpressionUUID->"85668a97-71e8-4a6d-9e35-a66769f7334f"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[40220, 1217, 5458, 152, 428, "Input",ExpressionUUID->"b12d556b-9db8-4a18-82ce-d175a1acad81"],
+Cell[45681, 1371, 166, 2, 32, "Output",ExpressionUUID->"f0251f6d-04cf-4e27-a5d7-37223746901d"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[45884, 1378, 3893, 117, 257, "Input",ExpressionUUID->"e3a0389b-b363-48f3-92f5-19115bd12a49"],
+Cell[49780, 1497, 174, 3, 32, "Output",ExpressionUUID->"7e51cf62-4de4-4cdb-9f31-4403a29ee0dd"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[49991, 1505, 170, 3, 53, "Subtitle",ExpressionUUID->"5a7d2b88-a021-4ce4-911e-9691c11a1f3e"],
+Cell[50164, 1510, 670, 20, 67, "Input",ExpressionUUID->"e2be42a8-d9a3-49f0-96d1-c8947fa15e47"]
+}, Open  ]],
+Cell[50849, 1533, 225, 5, 53, "Subtitle",ExpressionUUID->"16caa5d6-cecb-4eeb-857a-c0af92b4b142"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

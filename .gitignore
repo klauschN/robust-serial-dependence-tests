@@ -1,0 +1,9 @@
+# local files, not part of the repository
+r_libs_path.txt
+SP500.csv
+*.out
+*.tar.gz
+!robts/robts_0.3.0.tar.gz
+.Rhistory
+.RData
+Rplots.pdf
